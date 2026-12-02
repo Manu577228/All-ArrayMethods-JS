@@ -1,70 +1,185 @@
-# Getting Started with Create React App
+# JavaScript Array Methods — ES6 Learning Playground
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A React-based learning repository containing seven standalone JavaScript examples for transforming, selecting, searching, iterating over and aggregating arrays of objects. The examples use the same small product dataset so learners can compare the behavior of each method directly.
 
-## Available Scripts
+## Contents
 
-In the project directory, you can run:
+- [Learning objectives](#learning-objectives)
+- [Technology stack](#technology-stack)
+- [Architecture](#architecture)
+- [Dataset](#dataset)
+- [Method reference](#method-reference)
+- [Implementation walkthrough](#implementation-walkthrough)
+- [Getting started](#getting-started)
+- [Known limitations](#known-limitations)
+- [Suggested exercises](#suggested-exercises)
 
-### `npm start`
+## Learning objectives
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+Understand callback-based array operations, distinguish transformations from predicates, recognize short-circuit evaluation, and choose the appropriate method for a particular problem. This is a learning playground rather than a production shopping application.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Technology stack
 
-### `npm test`
+| Technology | Role |
+|---|---|
+| JavaScript | Array operations and callbacks |
+| React 18 | Application shell |
+| react-scripts 5.0.0 | Development server, bundling and test tooling |
+| Testing Library | Existing test dependencies |
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Architecture
 
-### `npm run build`
+```mermaid
+flowchart TD
+    A["src/index.js"] --> B["App.js"]
+    B --> C["Seven demonstration modules"]
+    C --> D["Local product arrays"]
+    D --> E["Array method callbacks"]
+    E --> F["Console output"]
+    B -. "Attempts to render modules as components" .-> G["Missing default exports"]
+```
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+The modules each declare their own dataset and execute an array operation at module scope. They log the result rather than rendering a user interface. App.js currently imports them as React components, which is inconsistent with their implementation.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## Directory structure
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+```text
+src/
+  App.js
+  App.css
+  App.test.js
+  index.js
+  components/
+    FilterArray.js
+    MapArray.js
+    FindArray.js
+    ForEachArray.js
+    SomeArray.js
+    EveryArray.js
+    ReduceArray.js
+public/
+package.json
+package-lock.json
+```
 
-### `npm run eject`
+## Dataset
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+| Product | Price |
+|---|---:|
+| Bike | 100 |
+| Tv | 200 |
+| Album | 10 |
+| Book | 5 |
+| Phone | 500 |
+| Computer | 1000 |
+| Keyboard | 25 |
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+The examples use numeric prices without an explicit currency. Each module independently defines this array.
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+## Method reference
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+| Method | Result | Worst-case time | Additional output space |
+|---|---|---|---|
+| filter | Matching elements | O(n) | O(n) |
+| map | Transformed elements | O(n) | O(n) |
+| find | First match or undefined | O(n) | O(1) |
+| forEach | undefined | O(n) | O(1) |
+| some | Boolean | O(n) | O(1) |
+| every | Boolean | O(n) | O(1) |
+| reduce | Accumulated result | O(n) | O(1) for numeric sum |
 
-## Learn More
+Complexities assume constant-time callbacks and exclude the original array.
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+## Implementation walkthrough
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+### 1. FilterArray.js
 
-### Code Splitting
+Selects products priced at most 100 using `items.filter(item => item.price <= 100)`. Expected matches: Bike, Album, Book and Keyboard. The method creates a new shallow array and does not itself mutate the original.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+### 2. MapArray.js
 
-### Analyzing the Bundle Size
+Projects each product into its name using `items.map(item => item.name)`. Expected result: Bike, Tv, Album, Book, Phone, Computer and Keyboard, in original order.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+### 3. FindArray.js
 
-### Making a Progressive Web App
+Searches for the first product named Book. Expected result: `{ name: 'Book', price: 5 }`. Unlike filter, find returns one element or undefined and stops at the first match.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+### 4. ForEachArray.js
 
-### Advanced Configuration
+Logs each price in order: 100, 200, 10, 5, 500, 1000, 25. forEach returns undefined; use map instead when a transformed array is needed.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+### 5. SomeArray.js
 
-### Deployment
+Checks whether at least one product costs at most 100. Expected result: true. Evaluation can stop immediately after the first matching element.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+### 6. EveryArray.js
 
-### `npm run build` fails to minify
+Checks whether all products cost at most 100. Expected result: false because Tv costs 200. Evaluation stops at the first failing predicate.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+### 7. ReduceArray.js
+
+Aggregates prices with an initial accumulator of zero.
+
+```js
+const totalPrice = items.reduce((total, item) => total + item.price, 0);
+```
+
+Expected result: 1840. The callback receives the accumulated value and current item; the second argument to reduce is the initial accumulator, not a final value.
+
+```mermaid
+flowchart LR
+    A["0"] --> B["100"] --> C["300"] --> D["310"] --> E["315"] --> F["815"] --> G["1815"] --> H["1840"]
+```
+
+## Getting started
+
+Clone the repository:
+
+```bash
+git clone https://github.com/Manu577228/All-ArrayMethods-JS.git
+cd All-ArrayMethods-JS
+npm ci
+```
+
+The package provides npm start, npm run build and npm test. However, the current component import/export mismatch must be resolved before relying on the React application. To explore the existing standalone examples without that shell, run them individually using Node.js:
+
+```bash
+node src/components/FilterArray.js
+node src/components/MapArray.js
+node src/components/ReduceArray.js
+```
+
+The other four files can be executed in the same way.
+
+## Validation checklist
+
+- Compare console results against the dataset and expected values above.
+- Check empty arrays: some returns false, every returns true, find returns undefined.
+- Verify reduce with an explicit initial accumulator.
+- Confirm that map and filter return new arrays.
+- Resolve the component exports before testing the browser build.
+
+## Known limitations
+
+- App.js imports default exports that the seven demonstration modules do not provide.
+- The examples log output rather than displaying React UI components.
+- The dataset is duplicated across modules.
+- Existing test tooling is present, but test and build execution have not been verified during this documentation review.
+- Create React App is a legacy toolchain; migration is optional and outside this documentation change.
+
+## Suggested exercises
+
+1. Extract the shared dataset into a reusable module.
+2. Render the results in React components with valid default exports.
+3. Add a configurable price threshold and search input.
+4. Combine filter and map to display affordable product names.
+5. Add tests for empty input, missing products and boundary prices.
+6. Compare reduce-based aggregation with an explicit loop.
+
+## Further reading
+
+- [MDN Array reference](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array)
+- [React documentation](https://react.dev/)
+- [More engineering projects](https://github.com/Manu577228?tab=repositories)
+
+Documentation is based on the inspected source and package manifest. Expected outputs are derived from the code; runtime execution was not performed.
